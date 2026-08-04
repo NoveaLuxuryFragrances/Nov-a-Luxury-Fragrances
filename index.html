@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novéa Fragrances</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4A6;
+            --gold-dark: #B8941F;
+            --black: #0a0a0a;
+            --black-light: #1a1a1a;
+            --black-lighter: #2a2a2a;
+        }
+
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+            color: var(--gold);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .hero-header {
+            position: relative;
+            height: 60vh;
+            min-height: 400px;
+            overflow: hidden;
+        }
+
+        .hero-header img {
+            width: 100%;
+            height: 100%;
+            object-position: center;
+        }
+
+        /* .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.8));
+        } */
+
+        /* Navbar */
+        .navbar-custom {
+            background: rgba(10, 10, 10, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gold-dark);
+            padding: 0.8rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            color: var(--gold) !important;
+            font-weight: 800;
+            font-size: 1.6rem;
+            letter-spacing: 2px;
+        }
+
+        .nav-link {
+            color: var(--gold-light) !important;
+            font-weight: 600;
+            margin: 0 15px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--gold) !important;
+        }
+
+        /* Sections */
+        .section-title {
+            text-align: center;
+            font-weight: 800;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Product Cards */
+        .product-card {
+            background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+            border: 1px solid var(--gold-dark);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+            border-color: var(--gold);
+        }
+
+        .product-img-container {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+            background: #111;
+        }
+
+        .product-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 20px;
+            transition: opacity 0.4s;
+        }
+
+        .img-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .img-nav:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        .img-nav.prev {
+            right: 10px;
+        }
+
+        .img-nav.next {
+            left: 10px;
+        }
+
+        .product-info {
+            padding: 1.2rem;
+        }
+
+        .product-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--gold-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-size {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: #000;
+            font-weight: 700;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn-gold:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+            color: #000;
+        }
+
+        /* Product Detail */
+        .product-detail {
+            display: none;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a1a);
+            border: 2px solid var(--gold-dark);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .detail-img-container {
+            position: relative;
+            height: 400px;
+            background: #111;
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .detail-img-container img {
+            max-height: 90%;
+            max-width: 90%;
+            object-fit: contain;
+            transition: opacity 0.4s;
+            cursor: zoom-in;
+        }
+
+        .detail-info h2 {
+            color: var(--gold-light);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .detail-info .price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .detail-info .size {
+            color: #ccc;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-info .description {
+            color: #bbb;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: #fff;
+            font-weight: 700;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            border: none;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-whatsapp:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            color: #fff;
+        }
+
+        .btn-back {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-back:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        /* ===== Notes Section ===== */
+        .notes-section {
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .notes-section .notes-title {
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--gold-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .note-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .note-group-title {
+            text-align: center;
+            font-size: 1rem;
+            color: #aaa;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .note-items {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .note-item {
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .note-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .note-item img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            margin-bottom: 0.4rem;
+            transition: border-color 0.3s;
+        }
+
+        .note-item:hover img {
+            border-color: var(--gold);
+        }
+
+        .note-item span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        /* Image Zoom Modal */
+        .zoom-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: zoomIn 0.3s ease;
+        }
+
+        .zoom-modal.active {
+            display: flex;
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .zoom-modal img {
+            max-width: 90%;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 10px;
+            border: 2px solid var(--gold-dark);
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.2);
+        }
+
+        .zoom-close {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 45px;
+            height: 45px;
+            background: rgba(212, 175, 55, 0.15);
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .zoom-close:hover {
+            background: var(--gold);
+            color: #000;
+            transform: rotate(90deg);
+        }
+
+        .zoom-hint {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--gold-light);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Social Cards */
+        .social-card {
+            background: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+            border: 1px solid var(--gold-dark);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s;
+            text-decoration: none;
+            display: block;
+            color: var(--gold);
+        }
+
+        .social-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15);
+            border-color: var(--gold);
+            color: var(--gold-light);
+        }
+
+        .social-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-card.facebook {
+            border-color: #1877F2;
+        }
+
+        .social-card.facebook:hover {
+            box-shadow: 0 10px 30px rgba(24, 119, 242, 0.3);
+        }
+
+        .social-card.instagram {
+            border-color: #E4405F;
+        }
+
+        .social-card.instagram:hover {
+            box-shadow: 0 10px 30px rgba(228, 64, 95, 0.3);
+        }
+
+        .social-card.tiktok {
+            border-color: #000000;
+        }
+
+        .social-card.tiktok:hover {
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+        }
+
+        .social-card.snapchat {
+            border-color: #FFFC00;
+            color: #FFFC00;
+        }
+
+        .social-card.snapchat:hover {
+            box-shadow: 0 10px 30px rgba(255, 252, 0, 0.3);
+        }
+
+        .social-card.whatsapp {
+            border-color: #25D366;
+            color: #25D366;
+        }
+
+        .social-card.whatsapp:hover {
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: #050505;
+            border-top: 2px solid var(--gold-dark);
+            padding: 3rem 0 1rem;
+        }
+
+        footer a {
+            color: var(--gold-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: var(--gold);
+        }
+
+        /* Scroll Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: #000;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+            transition: all 0.3s;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+        }
+
+        .scroll-top.show {
+            display: flex;
+        }
+
+        /* Dots for images */
+        .img-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .img-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid var(--gold);
+        }
+
+        .img-dot.active {
+            background: var(--gold);
+            transform: scale(1.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-header {
+                height: 10vh;
+                min-height: 200px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .product-img-container {
+                height: 220px;
+            }
+
+            .detail-img-container {
+                height: 300px;
+            }
+
+            .navbar-brand {
+                font-size: 1.3rem;
+            }
+
+            .zoom-modal img {
+                max-width: 95%;
+                max-height: 75vh;
+            }
+
+            .zoom-close {
+                top: 10px;
+                left: 10px;
+                width: 40px;
+                height: 40px;
+            }
+
+            .note-item img {
+                width: 55px;
+                height: 55px;
+            }
+
+            .note-item span {
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-width:1024px) {
+            .hero-header {
+                height: 20vh;
+                min-height: 190px;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="hero-header" id="home">
+        <img src="logo.png" alt="Novéa Luxury Fragrances" id="heroImage">
+        <div class="hero-overlay"></div>
+    </header>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <!-- <a class="navbar-brand" href="#home">
+                <i class="fas fa-gem me-2"></i>Novéa
+            </a> -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"
+                    style="filter: invert(1) brightness(0.8) sepia(1) hue-rotate(10deg) saturate(5);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#home"><i class="fas fa-home me-1"></i> الرئيسية</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#products"><i class="fas fa-spray-can me-1"></i>
+                            المنتجات</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact"><i class="fas fa-envelope me-1"></i> تواصل
+                            معنا</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="container">
+            <h2 class="section-title"> Novéa Fragrances</h2>
+
+            <div class="row g-4" id="productsGrid"></div>
+
+            <!-- Product Detail View -->
+            <div id="productDetail" class="product-detail">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <div class="detail-img-container">
+                            <img id="detailImg" src="" alt="" onclick="openZoom()">
+                            <button class="img-nav prev" onclick="changeDetailImg(-1)"><i
+                                    class="fas fa-chevron-right"></i></button>
+                            <button class="img-nav next" onclick="changeDetailImg(1)"><i
+                                    class="fas fa-chevron-left"></i></button>
+                            <div class="img-dots" id="detailDots"></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 detail-info">
+                        <h2 id="detailName"></h2>
+                        <div class="price" id="detailPrice"></div>
+                        <div class="size" id="detailSize"></div>
+                        <p class="description" id="detailDesc"></p>
+                        <a id="detailWhatsApp" href="#" target="_blank" class="btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> اطلب عبر واتساب
+                        </a>
+                        <br>
+                        <button class="btn-back" onclick="showProducts()">
+                            <i class="fas fa-arrow-right me-2"></i> العودة للمنتجات
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ===== Notes Section ===== -->
+                <div class="notes-section" id="notesSection">
+                    <div class="notes-title"><i class="fas fa-flask me-2"></i> مكونات العطر</div>
+
+                    <!-- الافتتاحية -->
+                    <div class="note-group">
+                        <div class="note-group-title">الافتتاحية</div>
+                        <div class="note-items" id="topNotes"></div>
+                    </div>
+
+                    <!-- قلب العطر -->
+                    <div class="note-group">
+                        <div class="note-group-title">قلب العطر</div>
+                        <div class="note-items" id="heartNotes"></div>
+                    </div>
+
+                    <!-- المكونات الأساسية -->
+                    <div class="note-group">
+                        <div class="note-group-title">المكونات الأساسية</div>
+                        <div class="note-items" id="baseNotes"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Zoom Modal -->
+    <div class="zoom-modal" id="zoomModal" onclick="closeZoom(event)">
+        <button class="zoom-close" onclick="closeZoomBtn(event)"><i class="fas fa-times"></i></button>
+        <img id="zoomImg" src="" alt="">
+        <div class="zoom-hint"><i class="fas fa-hand-pointer me-1"></i> اضغط على الصورة أو الـ X للإغلاق</div>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-headset me-2"></i> تواصل معنا</h2>
+            <div class="row g-4 justify-content-center">
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="https://www.facebook.com/share/1YehEqMRex/" target="_blank" class="social-card facebook">
+                        <i class="fab fa-facebook-f" style="color:#1877F2"></i>
+                        <div>فيسبوك</div>
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="https://www.instagram.com/novea_fragrances?igsh=d2tzcHdjNzRybDlj" target="_blank"
+                        class="social-card instagram">
+                        <i class="fab fa-instagram" style="color:#E4405F"></i>
+                        <div>انستغرام</div>
+                    </a>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="https://vt.tiktok.com/ZS4NNPRUT/" target="_blank" class="social-card tiktok">
+                        <i class="fab fa-tiktok" style="color:#fff"></i>
+                        <div>تيك توك</div>
+                    </a>
+                </div>
+                <!-- <div class="col-6 col-md-4 col-lg-2">
+                    <a href="#" class="social-card snapchat">
+                        <i class="fab fa-snapchat-ghost"></i>
+                        <div>سناب شات</div>
+                    </a>
+                </div> -->
+                <div class="col-6 col-md-4 col-lg-2">
+                    <a href="https://wa.me/message/DS65WHZYGYEVH1" target="_blank" class="social-card whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>واتساب</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <h4 class="mb-3" style="color:var(--gold)"><i class="fas fa-gem me-2"></i>Novéa</h4>
+                    <p style="color:#888">هوية تُعبّر عنك - مجموعة مختارة من أفخم العطور العالمية</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <div class="mb-3">
+                        <a href="#home" class="me-3">الرئيسية</a>
+                        <a href="#products" class="me-3">المنتجات</a>
+                        <a href="#contact">تواصل معنا</a>
+                    </div>
+                    <p style="color:#666; font-size:0.9rem">
+                        <i class="fas fa-code me-1"></i> تم إنشاء الموقع عن طريق <a
+                            href="https://wa.me/qr/4AWNSCK7L547C1" target="_blank"><strong
+                                style="color:var(--gold)">إسماعيل شريف</strong></a>
+                    </p>
+                    <p style="color:#444; font-size:0.8rem">&copy; 2026 Novéa Luxury Fragrances. جميع الحقوق محفوظة.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll Top Button -->
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ==================== البيانات المخفية ====================
+        const productsData = [
+            {
+                id: 1,
+                name: "Erba pura xerjoff",
+                size: "50 ML",
+                price: "450 ج.م",
+                images: [
+                    "nim1/1-2.jpeg",
+                    "nim1/1-1.png",
+                    "nim1/1-3.png"
+                ],
+                description: "عطر إربا بورا من زيرجوف هو حديث الكل، يتحدث عنه الرجال والنساء ويحمل في نفحاته السحر والجاذبية والجمال. متعدد الاستعمالات بشكل لايصدق لأنك قد تلبسه في كل مكان وفي أي وقت، رائحة تشبه يوم جديد ومشرق، أنيقة، خفيفة، حديثة ودافئة. يمكن أن يكون عطرا رائعا خافتا أثناء النهار ويمكن أن يكون أنيقا في المساء، نكهة رائعة تجعل منه رائحة غرامية. حيث تم صياغة العطر بكل دقة من روائح البرجموت والليمون المنعش مع لفيف من الفواكه اللذيذة المغلفة بقطرات العنبر والمسك الفواح لتتمتعوا بكل لحظة من أوقاتكم الثمينة.",
+                notes: {
+                    top: [
+                        { name: "البرتقال الصقلي", img: "t.80.jpg" },
+                        { name: "برغموت كالابريا  ", img: "t.75.jpg" },
+                        { name: " الليمون الصقلي", img: "t.77.jpg" }
+                    ],
+                    heart: [
+                        { name: "الفواكه", img: "t.320.jpg" }
+                    ],
+                    base: [
+                        { name: " المسك الأبيض", img: "t.4.jpg" },
+                        { name: "فانيليا مدغشقر  ", img: "t.74.jpg" },
+                        { name: "العنبر", img: "t.54.jpg" },
+                    ]
+                }
+            },
+            {
+                id: 2,
+                name: "Ultra male jean paul gaultier",
+                size: "50 ML",
+                price: "350 ج.م",
+                images: [
+                    "nim2/2-2.jpeg",
+                    "nim2/2-1.png",
+                    "nim2/2-3.jpeg"
+                ],
+                description: "عطر جان بول غوتييه الترا ميل من عطور جان بول غوتييه الفاخرة التي تعطي للرجل رائحة فواحة و أناقة أكثر جراءة و بروز. و في حين تتناغم الاحاسيس و الرغبات لتعطي للرجل تفاصيل أكثر عمق. تنعمس احجية العطر لتترمى في عالم العطور لتصحب كل رجل باحث عن افضل عطر رجالي في جولة خفيفة حول عالم العطور. وبما انا لكل رجل اسلوبه الخاص، فإن عطر جان بول غوتييه الترا ميل يترمى ليسحر كل رجل شرقي في عالم الأناقة و الجمال.",
+                notes: {
+                    top: [
+                        { name: "الكمثري", img: "t.182.jpg" },
+                        { name: "الخزامي  ", img: "t.1.jpg" },
+                        { name: "النعناع  ", img: "t.160.jpg" },
+                        { name: "البرغموت  ", img: "t.75.jpg" },
+                        { name: "الليمون  ", img: "t.77.jpg" }
+                    ],
+                    heart: [
+                        { name: "القرفة  ", img: "t.65.jpg" },
+                        { name: "المريمية", img: "t.164.jpg" },
+                        { name: "الكاراوية", img: "t.121.jpg" }
+                    ],
+                    base: [
+                        { name: " قشور الفانيليا السوداء ", img: "t.74.jpg" },
+                        { name: "العنبر", img: "t.54.jpg" },
+                        { name: "الباتشولي  ", img: "t.34.jpg" },
+                        { name: "خشب الأرز", img: "t.41.jpg" }
+                    ]
+                }
+            },
+            {
+                id: 3,
+                name: "Stronger with you intensely",
+                size: "50 ML",
+                price: "350 ج.م",
+                images: [
+                    "nim3/3-2.png",
+                    "nim3/3-1.png",
+                    "nim3/3-3.jpeg"
+                ],
+                description: "هو عطر رجالي شتوي دافئ ينتمي للعائلة الشرقية. يتميز بفوحان مكثف وثبات عالٍ جداً، حيث تبرز فيه رائحة التوفي، القرفة، والفانيليا بلمسة جذابة ومناسبة للمناسبات والأمسيات. وتستند رائحة هذا العطر المميز على نفحات الفانيلا الدافئة وخشب العنبر المفعم بالحيوية، وتتناقض مع رائحة الفلفل الوردي الجريئة المميزة.",
+                notes: {
+                    top: [
+                        { name: " الفلفل الوردي  ", img: "t.91.jpg" },
+                        { name: "العرعر", img: "t.142.jpg" },
+                        { name: "البنفسج", img: "t.116.jpg" }
+                    ],
+                    heart: [
+                        { name: "الطوفي  ", img: "t.434.jpg" },
+                        { name: "القرفة  ", img: "t.65.jpg" },
+                        { name: "الخزامي  ", img: "t.1.jpg" },
+                        { name: "المريمية", img: "t.52.jpg" }
+                    ],
+                    base: [
+                        { name: "الفانيليا  ", img: "t.74.jpg" },
+                        { name: " حبوب التونكا ", img: "t.73.jpg" },
+                        { name: "العنبر  ", img: "t.54.jpg" },
+                        { name: "جلد الغزال (الجلد المدبوغ)", img: "t.196.jpg" }
+                    ]
+                }
+            },
+            {
+                id: 4,
+                name: "Accento Sospiro",
+                size: "50 ML",
+                price: "500 ج.م",
+                images: [
+                    "nim4/4-2.jpeg",
+                    "nim4/4-1.png",
+                    "nim4/4-3.jpeg"
+                ],
+                description: "هو عطر شرقي-خشبي للجنسين. يجمع بين الانتعاش والجاذبية. يتميز بافتتاحية مشرقة من الأناناس وزهور الياقوتية، قلب غني بالسوسن والياسمين والفلفل الوردي، وقاعدة دافئة من المسك والعنبر والفانيليا. يشتهر بثباته العالي وفوحانه الممتاز",
+                notes: {
+                    top: [
+                        { name: "الأناناس", img: "t.170.jpg" },
+                        { name: "الياقوتية", img: "t.22.jpg" }
+                    ],
+                    heart: [
+                        { name: "الفلفل الوردي", img: "t.91.jpg" },
+                        { name: "الياسمين", img: "t.14.jpg" },
+                        { name: "السوسن", img: "t.11.jpg" }
+                    ],
+                    base: [
+                        { name: "المسك ", img: "t.4.jpg" },
+                        { name: "العنبر", img: "t.54.jpg" },
+                        { name: "نجيل الهند", img: "t.2.jpg" },
+                        { name: " الباتشولي", img: "t.34.jpg" },
+                        { name: "الفانيليا", img: "t.74.jpg" }
+                    ]
+                }
+            },
+            {
+                id: 5,
+                name: "Le Beau Paradise Garden",
+                size: "50 ML",
+                price: "400ج.م",
+                images: [
+                    "nim5/5-2.jpeg",
+                    "nim5/5-1.png",
+                    "nim5/5-3.jpeg"
+                ],
+                description: "عطر خشبي مائي أخضر من تصميم صانع العطور الرئيسي كونتان بيش، هذا العطر السماوي هو شعاع من أشعة الشمس الاستوائية بأزهارها المبهرة وروائحها المغرية، كلها مقطوفة من حديقة غوتييه، يمتزج جوز الهند الطازج والمالح مع التين الأخضر وخشب الصندل المثير، الزنجبيل الحار والنعناع المنعش وفول التونكا المشمس، النفحات المائية والخشبية الخضراء لهذا العطر عاطفية مثل الرجال الرجوليين الذين يرتدونه",
+                notes: {
+                    top: [
+                        { name: "النوتات الخضراء", img: "t.318.jpg" },
+                        { name: " رائحه الماء  ", img: "t.370.jpg" },
+                        { name: "النعناع  ", img: "t.160.jpg" },
+                        { name: "الزنجبيل", img: "t.62.jpg" }
+                    ],
+                    heart: [
+                        { name: "جوز الهند", img: "t.138.jpg" },
+                        { name: "ثمار التين", img: "t.247.jpg" },
+                        { name: " الملح", img: "t.231.jpg" }
+                    ],
+                    base: [
+                        { name: " حبوب التونكا", img: "t.73.jpg" },
+                        { name: "  خشب الصندل", img: "t.33.jpg" }
+                    ]
+                }
+            },
+            {
+                id: 6,
+                name: "Symphony L.V",
+                size: "50 ML",
+                price: "450 ج.م",
+                images: [
+                    "nim6/6-2.jpeg",
+                    "nim6/6-1.png",
+                    "nim6/6-3.jpeg"
+                ],
+                description: "عبيرٌ منعشٌ يضوعُ في جزيرةٍ من وحي الخيال اكتشف جزيرةً فريدةً يلتقي فيها البحر مع السماء. أحاسيسٌ متدفقةٌ ومتعةٌ لا نهائية في عالمٍ من الضوء المطلق وارتجاجُ الجزر في الريح وأحلامٌ لازواردية تفيض بها المخيّلة. هذه هي التركيبة العطرية الأولى التي تستكشف إحساسًا منعشًا للغاية يدوم طويلًا تاركًا أثرًا مذهلًأ. يتميز العطر برائحة بارزة للزنجبيل المنعش مع مزيج من روائح الجريب فروت والبرغموت والبرتقال. ففي هذا العطر الفوّاح المنعش بعبير الفاكهة، ينبعث مستخلص هذه الحمضيات القوية لتضيف إحساسًا مُنعشًا يدوم لفترات طويلة. إنه عطر يثير الحواس ويحركها بواجهاته العطرية المتعددة والتي تتناسب مع الأحاسيس المتقدة للعالم من حولنا",
+                notes: {
+                    top: [
+                        { name: " الجريب فروت ", img: "t.76.jpg" },
+                        { name: "البرغموت ", img: "t.75.jpg" },
+                        { name: "الزنجبيل", img: "t.62.jpg" }
+                    ],
+                    // heart: [
+                    //      { name: " الجريب فروت ", img: "t.76.jpg" },
+                    //     { name: "البرغموت ", img: "t.75.jpg" },
+                    //     { name: "الزنجبيل", img: "t.62.jpg" }
+                    // ],
+                    // base: [
+                    //     { name: " الجريب فروت ", img: "t.76.jpg" },
+                    //     { name: "البرغموت ", img: "t.75.jpg" },
+                    //     { name: "الزنجبيل", img: "t.62.jpg" }
+                    // ]
+                }
+            },
+            {
+                id: 7,
+                name: "ALthaïr De marly",
+                size: "50 ML",
+                price: "400ج.م",
+                images: [
+                    "nim7/7-2.png",
+                    "nim7/7-1.png",
+                    "nim7/7-3.jpeg"
+                ],
+                description: "عطر الثائر هو احتفال معاصر بمكون عطري كلاسيكي: فانيليا بوربون، وهو سليل مباشر لذلك الذي تم تقديمه إلى فرنسا في عهد لويس الخامس عشر، تركيبة خشبية وشرقية وحارة تخلق إسقاطًا مضيئًا وقويًا على البشرة مع مزيج أنيق وسخي من التونكا/المسك وجرعة زائدة من الفانيليا. يستكشف الثائر رائحة الفانيليا المهيبة والرائعة والمنعشة بشكل مدهش والتي تتميز بالأناقة والسخاء والكاريزما",
+                notes: {
+                    top: [
+                        { name: "القرفة", img: "t.65.jpg" },
+                        { name: "الهيل  ", img: "t.63.jpg" },
+                        { name: "البرغموت  ", img: "t.75.jpg" },
+                        { name: "  زهر البرتقال", img: "t.16.jpg" }
+                    ],
+                    heart: [
+                        { name: "  فانيليا بوربون", img: "t.74.jpg" },
+                        { name: "الإليمي", img: "t.390.jpg" }
+                    ],
+                    base: [
+                        { name: "حلوي اللوز ", img: "t.198.jpg" },
+                        { name: "  أخشاب الغاياك", img: "t.36.jpg" },
+                        { name: "الأمبروكسان  ", img: "t.563.jpg" },
+                        { name: "المسك", img: "t.4.jpg" }
+                    ]
+                }
+            },
+            {
+                id: 8,
+                name: "Burberry her",
+                size: "50 ML",
+                price: "350ج.م",
+                images: [
+                    "nim8/8-2.jpeg",
+                    "nim8/8-1.png",
+                    "nim8/8-3.jpeg"
+                ],
+                description: "بربري هير عطر نسائي في غاية الإثارة والإغراء، ورائحته زهرية حسية جذابة مليئة بالرقة والأنوثة ومن المستحيل مقاومتها، ويترك بصمة عطرية نسائية تنتشر في الأجواء بانسيابية وسلاسة فتخطف الأنظار وتدوم لفترات طويلة. يناسب العطر جميع الأوقات الصباحية والمسائية والمناسبات الخاصة واللقاءات الرومانسية، وتبدأ نوتة العطر بنفحات في غاية الانتعاش، ثم يأتي قلب مليء برائحة الورد الجميلة، وينتهي القاع بعبير دافئ وناعم مع لمسات حسية رقيقة..",
+                notes: {
+                    top: [
+                        { name: "الكمثري", img: "t.182.jpg" },
+                        { name: "الفراوله", img: "t.261.jpg" },
+                        { name: "الكشمش الأسود", img: "t.132.jpg" },
+                        { name: "الفلفل الوردي", img: "t.91.jpg" }
+                    ],
+                    heart: [
+                        { name: "الفاوانيا", img: "t.155.jpg" },
+                        { name: "الورد", img: "t.105.jpg" },
+                        { name: "زنابق الوادي", img: "t.109.jpg" },
+                        { name: "زهر العسل - صريمة الجدي", img: "t.86.jpg" }
+                    ],
+                    base: [
+                        { name: "المسك", img: "t.4.jpg" },
+                        { name: "خشب الأرز", img: "t.41.jpg" }
+                    ]
+                }
+            },
+            {
+                id: 9,
+                name: "Yara candy Lattafa",
+                size: "50 ML",
+                price: "350ج.م",
+                images: [
+                    "nim9/9-2.png",
+                    "nim9/9-1.png",
+                    "nim9/9-3.jpeg"
+                ],
+                description: "يارا كاندي هو عطر أنثوي يجمع بين حلاوة الفواكه ولمسة الفانيليا الكريمية، ليمنحك رائحة ناعمة، مرحة، وآسرة تدوم لساعات. خيار مثالي لمحبات العطور السكرية الأنيقة المناسبة للاستخدام اليومي والمناسبات.",
+                notes: {
+                    top: [
+                        { name: " الكشمش الأسود", img: "t.132.jpg" },
+                        { name: "الماندرين الأخضر", img: "t.1176.jpg" }
+                    ],
+                    heart: [
+                        { name: "حلوى الفراولة الفوارة", img: "t.1584.webp" },
+                        { name: "الغاردينيا", img: "t.19.jpg" }
+                    ],
+                    base: [
+                        { name: "الفانيليا", img: "t.74.jpg" },
+                        { name: "خشب الصندل", img: "t.4.jpg" },
+                        { name: "المسك", img: "t.54.jpg" },
+                        { name: "العنبر", img: "t.33.jpg" }
+                    ]
+                }
+            },
+            {
+                id: 10,
+                name: "40 knots xerjoff",
+                size: "50 ML",
+                price: "550ج.م",
+                images: [
+                    "nim10/10-1.png",
+                    "nim10/10-2.png",
+                    "nim10/10-3.jpeg"
+                ],
+                description: "يمثل 40 نوتس متعة الإبحار باليخوت والرحلات البحرية في البحر الأبيض المتوسط ​​الساحر، ويعكس الحياة البحرية الملونة في المياه المفتوحة. ألوان سمك أبو سيف الآسرة والشمس المذهبة وبريق أشعة الشمس بملايين العملات الذهبية على سطح البحر، رائحة الحرية وانعدام الوزن.",
+                notes: {
+                    top: [
+                        { name: "الأخشاب", img: "t.315.jpg" },
+                        { name: "خشب الأرز ", img: "t.41.jpg" },
+                        { name: "الملح", img: "t.231.jpg" },
+                        { name: "النوتات الخضراء", img: "t.324.jpg" },
+                        { name: "ماء البحر", img: "t.318.jpg" }
+                    ],
+                    //  heart: [
+                    //      { name: "الأخشاب", img: "t.315.jpg" },
+                    //      { name: "خشب الأرز ", img: "t.41.jpg" },
+                    //      { name: "الملح", img: "t.231.jpg" },
+                    //      { name: "النوتات الخضراء", img: "t.324.jpg" },
+                    //      { name: "ماء البحر", img: "t.318.jpg" }
+                    //  ],
+                    //  base: [
+                    //      { name: "الأخشاب", img: "t.315.jpg" },
+                    //      { name: "خشب الأرز ", img: "t.41.jpg" },
+                    //      { name: "الملح", img: "t.231.jpg" },
+                    //      { name: "النوتات الخضراء", img: "t.324.jpg" },
+                    //      { name: "ماء البحر", img: "t.318.jpg" }
+                    //  ]
+                }
+            }
+        ];
+        let currentProduct = null;
+        let currentImgIndex = 0;
+        let cardImgIndices = {};
+
+        // ==================== عرض المنتجات ====================
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = productsData.map(p => {
+                cardImgIndices[p.id] = 0;
+                return `
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="product-card" onclick="showProductDetail(${p.id})">
+              <div class="product-img-container">
+                <img src="${p.images[0]}" alt="${p.name}" id="card-img-${p.id}">
+                <button class="img-nav prev" onclick="event.stopPropagation(); changeCardImg(${p.id}, -1)">
+                  <i class="fas fa-chevron-right"></i>
+                </button>
+                <button class="img-nav next" onclick="event.stopPropagation(); changeCardImg(${p.id}, 1)">
+                  <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="img-dots" id="dots-${p.id}">
+                  ${p.images.map((_, i) => `<div class="img-dot ${i === 0 ? 'active' : ''}" onclick="event.stopPropagation()"></div>`).join('')}
+                </div>
+              </div>
+              <div class="product-info">
+                <div class="product-name">${p.name}</div>
+                <div class="product-size"><i class="fas fa-flask me-1"></i> ${p.size}</div>
+                <div class="product-price">${p.price}</div>
+               <button class="btn btn-gold" onclick="event.stopPropagation(); showProductDetail(${p.id})">
+  <i class="fas fa-eye me-2"></i> التفاصيل
+</button>
+              </div>
+            </div>
+          </div>
+        `;
+            }).join('');
+        }
+
+        // ==================== تغيير صورة الكرت ====================
+        function changeCardImg(productId, direction) {
+            const product = productsData.find(p => p.id === productId);
+            if (!product) return;
+            cardImgIndices[productId] = (cardImgIndices[productId] + direction + product.images.length) % product.images.length;
+            const img = document.getElementById(`card-img-${productId}`);
+            const dots = document.querySelectorAll(`#dots-${productId} .img-dot`);
+            img.style.opacity = '0';
+            setTimeout(() => {
+                img.src = product.images[cardImgIndices[productId]];
+                img.style.opacity = '1';
+                dots.forEach((d, i) => d.classList.toggle('active', i === cardImgIndices[productId]));
+            }, 200);
+        }
+
+        // ==================== عرض تفاصيل المنتج ====================
+        // ⚠️ ضع رقم هاتفك هنا مع رمز الدولة بدون + وبدون مسافات
+        const WHATSAPP_NUMBER = "201149489840";
+
+        function buildWhatsAppMessage(product) {
+            const top = product.notes?.top?.map(n => n.name).join(' • ') || '';
+            const heart = product.notes?.heart?.map(n => n.name).join(' • ') || '';
+            const base = product.notes?.base?.map(n => n.name).join(' • ') || '';
+
+            const msg =
+                `🌟 طلب جديد من متجر Novéa
+
+المنتج: ${product.name}
+السعر: ${product.price}
+الحجم: ${product.size}
+يرجى تأكيد الطلب.`;
+
+            return encodeURIComponent(msg);
+        }
+
+        function showProductDetail(productId) {
+            currentProduct = productsData.find(p => p.id === productId);
+            if (!currentProduct) return;
+            currentImgIndex = 0;
+
+            document.getElementById('productsGrid').style.display = 'none';
+            const detail = document.getElementById('productDetail');
+            detail.style.display = 'block';
+
+            document.getElementById('detailName').textContent = currentProduct.name;
+            document.getElementById('detailPrice').textContent = currentProduct.price;
+            document.getElementById('detailSize').innerHTML = `<i class="fas fa-flask me-2"></i> الحجم: ${currentProduct.size}`;
+            document.getElementById('detailDesc').textContent = currentProduct.description;
+            document.getElementById('detailImg').src = currentProduct.images[0];
+
+            // ✅ تجهيز رابط واتساب الصحيح
+            const waMessage = buildWhatsAppMessage(currentProduct);
+            const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage}`;
+
+            const waBtn = document.getElementById('detailWhatsApp');
+            waBtn.setAttribute('href', waLink);
+            waBtn.setAttribute('target', '_blank');
+
+            document.getElementById('detailDots').innerHTML = currentProduct.images.map((_, i) =>
+                `<div class="img-dot ${i === 0 ? 'active' : ''}" onclick="goToDetailImg(${i})"></div>`
+            ).join('');
+
+            renderNotes();
+
+            detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ==================== عرض مكونات العطر ====================
+        function renderNotes() {
+            if (!currentProduct || !currentProduct.notes) return;
+
+            const renderNoteItems = (items) => {
+                return items.map(item => `
+          <div class="note-item">
+            <img src="${item.img}" alt="${item.name}" loading="lazy">
+            <span>${item.name}</span>
+          </div>
+        `).join('');
+            };
+
+            document.getElementById('topNotes').innerHTML = renderNoteItems(currentProduct.notes.top);
+            document.getElementById('heartNotes').innerHTML = renderNoteItems(currentProduct.notes.heart);
+            document.getElementById('baseNotes').innerHTML = renderNoteItems(currentProduct.notes.base);
+        }
+
+        // ==================== تغيير صورة التفاصيل ====================
+        function changeDetailImg(direction) {
+            if (!currentProduct) return;
+            currentImgIndex = (currentImgIndex + direction + currentProduct.images.length) % currentProduct.images.length;
+            updateDetailImg();
+        }
+
+        function goToDetailImg(index) {
+            currentImgIndex = index;
+            updateDetailImg();
+        }
+
+        function updateDetailImg() {
+            const img = document.getElementById('detailImg');
+            img.style.opacity = '0';
+            setTimeout(() => {
+                img.src = currentProduct.images[currentImgIndex];
+                img.style.opacity = '1';
+                const dots = document.querySelectorAll('#detailDots .img-dot');
+                dots.forEach((d, i) => d.classList.toggle('active', i === currentImgIndex));
+            }, 200);
+        }
+
+        // ==================== العودة للمنتجات ====================
+        function showProducts() {
+            document.getElementById('productDetail').style.display = 'none';
+            document.getElementById('productsGrid').style.display = 'flex';
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ==================== طلب عبر واتساب من الكرت ====================
+        function orderProduct(productId) {
+            const product = productsData.find(p => p.id === productId);
+            const msg = encodeURIComponent(`مرحباً، أرغب في طلب عطر: ${product.name} - ${product.price}`);
+            window.open(`${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+        }
+
+        // ==================== تكبير الصورة ====================
+        function openZoom() {
+            const modal = document.getElementById('zoomModal');
+            const zoomImg = document.getElementById('zoomImg');
+            zoomImg.src = currentProduct.images[currentImgIndex];
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeZoom(event) {
+            if (event.target.id === 'zoomModal') {
+                document.getElementById('zoomModal').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function closeZoomBtn(event) {
+            event.stopPropagation();
+            document.getElementById('zoomModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // ==================== سهم الصعود ====================
+        const scrollTopBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== التشغيل ====================
+        renderProducts();
+    </script>
+</body>
+
+</html>
